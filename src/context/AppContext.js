@@ -90,7 +90,7 @@ export function AppProvider({ children }) {
   const [preferences, setPreferences] = useState(DEFAULT_PREFS);
   const [groceries, setGroceries] = useState(DEFAULT_GROCERIES);
   const [mealPlan, setMealPlan] = useState(DEFAULT_MEAL_PLAN);
-  const [user, setUser] = useState({ name: 'Home Chef', email: 'chef@crave.app' });
+  const [user, setUser] = useState(null);
   const [toast, setToast] = useState(null);
   const toastOpacity = useRef(new Animated.Value(0)).current;
   const toastTimer = useRef(null);
@@ -142,8 +142,23 @@ export function AppProvider({ children }) {
 
   useEffect(() => {
     if (!hydrated) return;
-    AsyncStorage.setItem(USER_KEY, JSON.stringify(user)).catch(() => {});
+    if (user) AsyncStorage.setItem(USER_KEY, JSON.stringify(user)).catch(() => {});
+    else AsyncStorage.removeItem(USER_KEY).catch(() => {});
   }, [user, hydrated]);
+
+  const login = useCallback((name, email) => {
+    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+    const cleanEmail = (email || '').trim().toLowerCase();
+    const cleanName = (name || '').trim() || (cleanEmail.split('@')[0] || 'Home Chef');
+    setUser({ name: cleanName, email: cleanEmail });
+    showToast(`Welcome, ${cleanName}!`);
+  }, [showToast]);
+
+  const logout = useCallback(() => {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
+    setUser(null);
+    showToast('Logged out');
+  }, [showToast]);
 
   const showToast = useCallback((msg) => {
     setToast(msg);
@@ -283,6 +298,8 @@ export function AppProvider({ children }) {
         removeMealSlot,
         user,
         setUser,
+        login,
+        logout,
         showToast,
         hydrated,
       }}

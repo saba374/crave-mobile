@@ -14,6 +14,7 @@ import GroceryScreen from './src/screens/GroceryScreen';
 import ProfileScreen from './src/screens/ProfileScreen';
 import RecipeGuideScreen from './src/screens/RecipeGuideScreen';
 import SavedScreen from './src/screens/SavedScreen';
+import LoginScreen from './src/screens/LoginScreen';
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -107,6 +108,7 @@ function RootNavigator() {
         },
         RecipeGuide: 'recipe/:slug',
         Saved: 'saved',
+        Login: 'login',
       },
     },
   };
@@ -122,6 +124,7 @@ function RootNavigator() {
       >
         <Stack.Screen name="MainTabs" component={MainTabs} />
         <Stack.Screen name="RecipeGuide" component={RecipeGuideScreen} />
+        <Stack.Screen name="Login" component={LoginScreen} />
         <Stack.Screen
           name="Saved"
           component={SavedScreen}

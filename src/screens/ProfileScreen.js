@@ -16,7 +16,18 @@ const ALL_PREFS = [
 ];
 
 export default function ProfileScreen({ navigation }) {
-  const { colors, isDark, toggleTheme, savedSlugs, groceries, mealPlan, preferences, togglePreference, user } = useApp();
+  const {
+    colors,
+    isDark,
+    toggleTheme,
+    savedSlugs,
+    groceries,
+    mealPlan,
+    preferences,
+    togglePreference,
+    user,
+    logout,
+  } = useApp();
   const plannedCount = mealPlan.reduce((sum, d) => sum + d.slots.length, 0);
 
   return (
@@ -25,19 +36,38 @@ export default function ProfileScreen({ navigation }) {
         <Text style={[styles.title, { color: colors.text }]}>Profile</Text>
 
         <View style={[styles.profileCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
-          <View style={[styles.avatar, { backgroundColor: colors.primary }]}>
-            <Ionicons name="person" size={26} color={colors.onPrimary} />
+          <View style={[styles.avatar, { backgroundColor: user ? colors.primary : colors.surfaceContainer }]}>
+            {user ? (
+              <Text style={{ color: colors.onPrimary, fontSize: 20, fontWeight: '800' }}>
+                {(user.name || 'C').charAt(0).toUpperCase()}
+              </Text>
+            ) : (
+              <Ionicons name="person-outline" size={24} color={colors.textMuted} />
+            )}
           </View>
           <View style={{ flex: 1 }}>
-            <Text style={[styles.name, { color: colors.text }]}>{user.name}</Text>
-            <Text style={[styles.email, { color: colors.textMuted }]}>{user.email}</Text>
+            <Text style={[styles.name, { color: colors.text }]}>
+              {user ? user.name : 'Guest Chef'}
+            </Text>
+            <Text style={[styles.email, { color: colors.textMuted }]}>
+              {user ? user.email : 'Sign in to personalize your kitchen'}
+            </Text>
           </View>
-          <Pressable
-            onPress={() => navigation.navigate('Saved')}
-            style={[styles.savedBtn, { backgroundColor: colors.surfaceContainer }]}
-          >
-            <Text style={[styles.savedBtnText, { color: colors.primary }]}>Saved</Text>
-          </Pressable>
+          {user ? (
+            <Pressable
+              onPress={logout}
+              style={[styles.savedBtn, { backgroundColor: colors.surfaceContainer }]}
+            >
+              <Text style={[styles.savedBtnText, { color: colors.danger }]}>Log Out</Text>
+            </Pressable>
+          ) : (
+            <Pressable
+              onPress={() => navigation.navigate('Login')}
+              style={[styles.savedBtn, { backgroundColor: colors.primary }]}
+            >
+              <Text style={[styles.savedBtnText, { color: colors.onPrimary }]}>Sign In</Text>
+            </Pressable>
+          )}
         </View>
 
         <View style={styles.statsRow}>
