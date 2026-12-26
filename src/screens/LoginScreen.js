@@ -4,6 +4,7 @@ import {
   Text,
   TextInput,
   Pressable,
+  Image,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -53,7 +54,11 @@ export default function LoginScreen({ navigation }) {
 
           <View style={styles.hero}>
             <View style={[styles.logoBox, { backgroundColor: colors.primary }]}>
-              <Ionicons name="flame" size={30} color="#FFF5EE" />
+              <Image
+                source={require('../../assets/crave-logo-mark.png')}
+                style={{ width: 36, height: 36 }}
+                resizeMode="contain"
+              />
             </View>
             <Text style={[styles.title, { color: colors.text }]}>Welcome to Crave</Text>
             <Text style={[styles.sub, { color: colors.textMuted }]}>
@@ -149,7 +154,7 @@ const styles = StyleSheet.create({
   logoBox: {
     width: 60,
     height: 60,
-    borderRadius: 18,
+    borderRadius: 30,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 14,

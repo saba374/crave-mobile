@@ -119,12 +119,17 @@ function RootNavigator() {
       <Stack.Navigator
         screenOptions={{
           headerShown: false,
+          animation: 'slide_from_right',
           contentStyle: { backgroundColor: colors.surface },
         }}
       >
         <Stack.Screen name="MainTabs" component={MainTabs} />
         <Stack.Screen name="RecipeGuide" component={RecipeGuideScreen} />
-        <Stack.Screen name="Login" component={LoginScreen} />
+        <Stack.Screen
+          name="Login"
+          component={LoginScreen}
+          options={{ animation: 'fade_from_bottom' }}
+        />
         <Stack.Screen
           name="Saved"
           component={SavedScreen}

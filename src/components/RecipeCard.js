@@ -1,5 +1,5 @@
-import React from 'react';
-import { View, Text, Image, Pressable, StyleSheet } from 'react-native';
+import React, { useRef } from 'react';
+import { View, Text, Image, Pressable, Animated, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useApp } from '../context/AppContext';
 import { RADIUS } from '../theme';
@@ -7,68 +7,98 @@ import { RADIUS } from '../theme';
 export default function RecipeCard({ recipe, onPress, matchPercent, compact = false }) {
   const { colors, isSaved, toggleSave } = useApp();
   const saved = isSaved(recipe.slug);
+  const scale = useRef(new Animated.Value(1)).current;
+  const bookmarkScale = useRef(new Animated.Value(1)).current;
+
+  const onPressIn = () => {
+    Animated.spring(scale, {
+      toValue: 0.975,
+      useNativeDriver: true,
+      speed: 45,
+      bounciness: 4,
+    }).start();
+  };
+
+  const onPressOut = () => {
+    Animated.spring(scale, {
+      toValue: 1,
+      useNativeDriver: true,
+      speed: 35,
+      bounciness: 6,
+    }).start();
+  };
+
+  const handleSavePress = (e) => {
+    e.stopPropagation();
+    Animated.sequence([
+      Animated.spring(bookmarkScale, { toValue: 1.32, useNativeDriver: true, speed: 60 }),
+      Animated.spring(bookmarkScale, { toValue: 1, useNativeDriver: true, speed: 40, bounciness: 8 }),
+    ]).start();
+    toggleSave(recipe.slug, recipe.title);
+  };
 
   return (
-    <Pressable
-      onPress={onPress}
-      style={({ pressed }) => [
-        styles.card,
-        {
-          backgroundColor: colors.card,
-          borderColor: colors.border,
-          opacity: pressed ? 0.94 : 1,
-          transform: [{ scale: pressed ? 0.985 : 1 }],
-        },
-      ]}
-    >
-      <View style={[styles.imageWrap, compact && { height: 150 }]}>
-        <Image source={recipe.image} style={styles.image} resizeMode="cover" />
-        <View style={[styles.badge, { backgroundColor: colors.badgeBg, borderColor: colors.border }]}>
-          <Text style={[styles.badgeText, { color: colors.badgeText }]}>
-            {matchPercent != null ? `${matchPercent}% match` : recipe.badge}
-          </Text>
-        </View>
-        <Pressable
-          onPress={(e) => {
-            e.stopPropagation();
-            toggleSave(recipe.slug, recipe.title);
-          }}
-          hitSlop={10}
-          style={[styles.heartBtn, { backgroundColor: colors.badgeBg, borderColor: colors.border }]}
-        >
-          <Ionicons
-            name={saved ? 'bookmark' : 'bookmark-outline'}
-            size={18}
-            color={saved ? colors.primary : colors.badgeText}
-          />
-        </Pressable>
-      </View>
-
-      <View style={styles.body}>
-        <Text style={[styles.subtitle, { color: colors.primary }]} numberOfLines={1}>
-          {recipe.subtitle}
-        </Text>
-        <Text style={[styles.title, { color: colors.text }]} numberOfLines={1}>
-          {recipe.title}
-        </Text>
-        {!compact ? (
-          <Text style={[styles.desc, { color: colors.textMuted }]} numberOfLines={2}>
-            {recipe.shortDesc}
-          </Text>
-        ) : null}
-        <View style={styles.footerRow}>
-          <View style={styles.metaChip}>
-            <Ionicons name="time-outline" size={14} color={colors.textMuted} />
-            <Text style={[styles.metaText, { color: colors.textMuted }]}>{recipe.mins} min</Text>
-          </View>
-          <View style={[styles.catChip, { backgroundColor: colors.surfaceContainer }]}>
-            <Text style={[styles.catText, { color: colors.textMuted }]}>
-              {recipe.category.charAt(0).toUpperCase() + recipe.category.slice(1)}
+    <Animated.View style={{ transform: [{ scale }] }}>
+      <Pressable
+        onPress={onPress}
+        onPressIn={onPressIn}
+        onPressOut={onPressOut}
+        style={[
+          styles.card,
+          {
+            backgroundColor: colors.card,
+            borderColor: colors.border,
+          },
+        ]}
+      >
+        <View style={[styles.imageWrap, compact && { height: 150 }]}>
+          <Image source={recipe.image} style={styles.image} resizeMode="cover" />
+          <View style={[styles.badge, { backgroundColor: colors.badgeBg, borderColor: colors.border }]}>
+            <Text style={[styles.badgeText, { color: colors.badgeText }]}>
+              {matchPercent != null ? `${matchPercent}% match` : recipe.badge}
             </Text>
           </View>
+          <Pressable
+            onPress={handleSavePress}
+            hitSlop={10}
+            style={[styles.heartBtn, { backgroundColor: colors.badgeBg, borderColor: colors.border }]}
+          >
+            <Animated.View style={{ transform: [{ scale: bookmarkScale }] }}>
+              <Ionicons
+                name={saved ? 'bookmark' : 'bookmark-outline'}
+                size={18}
+                color={saved ? colors.primary : colors.badgeText}
+              />
+            </Animated.View>
+          </Pressable>
         </View>
-      </View>
-    </Pressable>
+
+        <View style={styles.body}>
+          <Text style={[styles.subtitle, { color: colors.primary }]} numberOfLines={1}>
+            {recipe.subtitle}
+          </Text>
+          <Text style={[styles.title, { color: colors.text }]} numberOfLines={1}>
+            {recipe.title}
+          </Text>
+          {!compact ? (
+            <Text style={[styles.desc, { color: colors.textMuted }]} numberOfLines={2}>
+              {recipe.shortDesc}
+            </Text>
+          ) : null}
+          <View style={styles.footerRow}>
+            <View style={styles.metaChip}>
+              <Ionicons name="time-outline" size={14} color={colors.textMuted} />
+              <Text style={[styles.metaText, { color: colors.textMuted }]}>{recipe.mins} min</Text>
+            </View>
+            <View style={[styles.catChip, { backgroundColor: colors.surfaceContainer }]}>
+              <Text style={[styles.catText, { color: colors.textMuted }]}>
+                {recipe.category.charAt(0).toUpperCase() + recipe.category.slice(1)}
+              </Text>
+            </View>
+          </View>
+        </View>
+      </Pressable>
+    </Animated.View>
   );
 }
 

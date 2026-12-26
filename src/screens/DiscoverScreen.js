@@ -5,6 +5,7 @@ import {
   TextInput,
   FlatList,
   Pressable,
+  Image,
   StyleSheet,
   ScrollView,
   RefreshControl,
@@ -14,6 +15,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useApp } from '../context/AppContext';
 import { RECIPES } from '../data/recipes';
 import RecipeCard from '../components/RecipeCard';
+import FadeSlideIn from '../components/FadeSlideIn';
 import { RADIUS } from '../theme';
 
 const CATEGORIES = [
@@ -26,7 +28,7 @@ const CATEGORIES = [
 
 const MOODS = [
   { key: 'cozy', label: 'Cozy', icon: 'home-outline' },
-  { key: 'energy', label: 'Energy', icon: 'bolt-outline' },
+  { key: 'energy', label: 'Energy', icon: 'flash-outline' },
   { key: 'fresh', label: 'Fresh', icon: 'leaf-outline' },
   { key: 'sweet', label: 'Sweet', icon: 'heart-outline' },
 ];
@@ -87,7 +89,11 @@ export default function DiscoverScreen({ navigation }) {
             <View style={styles.topRow}>
               <View style={styles.brandRow}>
                 <View style={[styles.logoDot, { backgroundColor: colors.primary }]}>
-                  <Ionicons name="flame" size={18} color="#FFF5EE" />
+                  <Image
+                    source={require('../../assets/crave-logo-mark.png')}
+                    style={{ width: 22, height: 22 }}
+                    resizeMode="contain"
+                  />
                 </View>
                 <View>
                   <Text style={[styles.brandTitle, { color: colors.text }]}>Crave</Text>
@@ -220,11 +226,13 @@ export default function DiscoverScreen({ navigation }) {
             </View>
           </View>
         }
-        renderItem={({ item }) => (
-          <RecipeCard
-            recipe={item}
-            onPress={() => navigation.navigate('RecipeGuide', { slug: item.slug })}
-          />
+        renderItem={({ item, index }) => (
+          <FadeSlideIn delay={Math.min(index, 5) * 45} distance={10}>
+            <RecipeCard
+              recipe={item}
+              onPress={() => navigation.navigate('RecipeGuide', { slug: item.slug })}
+            />
+          </FadeSlideIn>
         )}
         ListEmptyComponent={
           <View style={styles.emptyBox}>
@@ -233,6 +241,16 @@ export default function DiscoverScreen({ navigation }) {
             <Text style={[styles.emptySub, { color: colors.textMuted }]}>
               Try clearing your search or choosing another filter.
             </Text>
+            <Pressable
+              onPress={() => {
+                setQuery('');
+                setCategory('all');
+                setMood(null);
+              }}
+              style={[styles.resetBtn, { backgroundColor: colors.primary }]}
+            >
+              <Text style={{ color: colors.onPrimary, fontSize: 13, fontWeight: '700' }}>Reset filters</Text>
+            </Pressable>
           </View>
         }
       />
@@ -253,7 +271,7 @@ const styles = StyleSheet.create({
   logoDot: {
     width: 36,
     height: 36,
-    borderRadius: 12,
+    borderRadius: 18,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -311,4 +329,5 @@ const styles = StyleSheet.create({
   emptyBox: { alignItems: 'center', paddingVertical: 60, gap: 6 },
   emptyTitle: { fontSize: 16, fontWeight: '700' },
   emptySub: { fontSize: 13, textAlign: 'center' },
+  resetBtn: { marginTop: 10, paddingHorizontal: 18, paddingVertical: 9, borderRadius: RADIUS.pill },
 });

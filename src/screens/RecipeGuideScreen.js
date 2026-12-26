@@ -18,7 +18,7 @@ import { useApp } from '../context/AppContext';
 import { getRecipeBySlug } from '../data/recipes';
 import { RADIUS } from '../theme';
 
-const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Weekend Bake'];
+const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
 export default function RecipeGuideScreen({ route, navigation }) {
   const { slug } = route.params;
