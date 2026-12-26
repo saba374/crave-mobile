@@ -92,8 +92,27 @@ function RootNavigator() {
         },
       };
 
+  const linking = {
+    prefixes: ['crave://'],
+    config: {
+      screens: {
+        MainTabs: {
+          screens: {
+            Discover: '',
+            Pantry: 'pantry',
+            Planner: 'planner',
+            Grocery: 'grocery',
+            Profile: 'profile',
+          },
+        },
+        RecipeGuide: 'recipe/:slug',
+        Saved: 'saved',
+      },
+    },
+  };
+
   return (
-    <NavigationContainer theme={navTheme}>
+    <NavigationContainer theme={navTheme} linking={linking}>
       <StatusBar style={isDark ? 'light' : 'dark'} />
       <Stack.Navigator
         screenOptions={{

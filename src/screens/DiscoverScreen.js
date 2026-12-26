@@ -20,14 +20,14 @@ const CATEGORIES = [
   { key: 'all', label: 'All', icon: 'restaurant-outline' },
   { key: 'foods', label: 'Foods', icon: 'flame-outline' },
   { key: 'drinks', label: 'Drinks', icon: 'cafe-outline' },
-  { key: 'desserts', label: 'Desserts', icon: 'ice-cream-outline' },
+  { key: 'baking', label: 'Baking', icon: 'ice-cream-outline' },
   { key: 'quick', label: 'Quick', icon: 'flash-outline' },
 ];
 
 const MOODS = [
   { key: 'cozy', label: 'Cozy', icon: 'home-outline' },
   { key: 'energy', label: 'Energy', icon: 'bolt-outline' },
-  { key: 'refreshing', label: 'Fresh', icon: 'leaf-outline' },
+  { key: 'fresh', label: 'Fresh', icon: 'leaf-outline' },
   { key: 'sweet', label: 'Sweet', icon: 'heart-outline' },
 ];
 
