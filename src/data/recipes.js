@@ -1516,12 +1516,11 @@ const RAW_RECIPES = [
   }
 ];
 
-const withBase = (src) =>
-  src.startsWith('/') ? `${import.meta.env.BASE_URL}${src.slice(1)}` : src;
-
-export const RECIPES = RAW_RECIPES.map((r) => ({ ...r, img: withBase(r.img) }));
+export const RECIPES = RAW_RECIPES.map((r) => ({
+  ...r,
+  image: IMAGE_MAP[r.img] || IMAGE_MAP['/images/image_1.webp'],
+}));
 
 export function getRecipeBySlug(slug) {
   return RECIPES.find((r) => r.slug === slug) || RECIPES[0];
 }
-
