@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "Crave",
+    "slug": "crave-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "scheme": "crave",
+    "splash": {
+      "backgroundColor": "#FFF5EE"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.crave.recipes"
+    },
+    "android": {
+      "package": "com.crave.recipes",
+      "adaptiveIcon": {
+        "backgroundColor": "#AE271A",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}
