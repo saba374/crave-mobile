@@ -15,6 +15,8 @@ import ProfileScreen from './src/screens/ProfileScreen';
 import RecipeGuideScreen from './src/screens/RecipeGuideScreen';
 import SavedScreen from './src/screens/SavedScreen';
 import LoginScreen from './src/screens/LoginScreen';
+import QuickRecipesScreen from './src/screens/QuickRecipesScreen';
+import MoodRecommenderScreen from './src/screens/MoodRecommenderScreen';
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -109,6 +111,8 @@ function RootNavigator() {
         RecipeGuide: 'recipe/:slug',
         Saved: 'saved',
         Login: 'login',
+        QuickRecipes: 'quick',
+        MoodRecommender: 'moods',
       },
     },
   };
@@ -136,6 +140,28 @@ function RootNavigator() {
           options={{
             headerShown: true,
             title: 'Saved Recipes',
+            headerStyle: { backgroundColor: colors.card },
+            headerTintColor: colors.text,
+            headerShadowVisible: false,
+          }}
+        />
+        <Stack.Screen
+          name="QuickRecipes"
+          component={QuickRecipesScreen}
+          options={{
+            headerShown: true,
+            title: 'Quick Recipes',
+            headerStyle: { backgroundColor: colors.card },
+            headerTintColor: colors.text,
+            headerShadowVisible: false,
+          }}
+        />
+        <Stack.Screen
+          name="MoodRecommender"
+          component={MoodRecommenderScreen}
+          options={{
+            headerShown: true,
+            title: 'Mood Recommender',
             headerStyle: { backgroundColor: colors.card },
             headerTintColor: colors.text,
             headerShadowVisible: false,

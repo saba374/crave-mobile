@@ -212,6 +212,23 @@ export default function DiscoverScreen({ navigation }) {
               })}
             </ScrollView>
 
+            <View style={styles.quickNavRow}>
+              <Pressable
+                onPress={() => navigation.navigate('QuickRecipes')}
+                style={[styles.quickNavBtn, { backgroundColor: colors.card, borderColor: colors.border }]}
+              >
+                <Ionicons name="flash-outline" size={16} color={colors.primary} />
+                <Text style={[styles.quickNavText, { color: colors.text }]}>Quick ≤20m</Text>
+              </Pressable>
+              <Pressable
+                onPress={() => navigation.navigate('MoodRecommender')}
+                style={[styles.quickNavBtn, { backgroundColor: colors.card, borderColor: colors.border }]}
+              >
+                <Ionicons name="happy-outline" size={16} color={colors.secondary} />
+                <Text style={[styles.quickNavText, { color: colors.text }]}>Mood Guide</Text>
+              </Pressable>
+            </View>
+
             <View style={styles.sectionHeader}>
               <Text style={[styles.sectionTitle, { color: colors.text }]}>
                 {category === 'all' && !mood && !query
@@ -327,6 +344,18 @@ const styles = StyleSheet.create({
   sectionTitle: { fontSize: 18, fontWeight: '700' },
   sectionLink: { fontSize: 13, fontWeight: '700' },
   emptyBox: { alignItems: 'center', paddingVertical: 60, gap: 6 },
+  quickNavRow: { flexDirection: 'row', gap: 10, marginBottom: 14 },
+  quickNavBtn: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    height: 38,
+    borderRadius: RADIUS.md,
+    borderWidth: 1,
+  },
+  quickNavText: { fontSize: 13, fontWeight: '700' },
   emptyTitle: { fontSize: 16, fontWeight: '700' },
   emptySub: { fontSize: 13, textAlign: 'center' },
   resetBtn: { marginTop: 10, paddingHorizontal: 18, paddingVertical: 9, borderRadius: RADIUS.pill },
