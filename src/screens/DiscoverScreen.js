@@ -31,8 +31,21 @@ const MOODS = [
   { key: 'sweet', label: 'Sweet', icon: 'heart-outline' },
 ];
 
+function getPreferenceScore(recipe, preferences) {
+  if (!preferences || preferences.length === 0) return 0;
+  const hay = `${recipe.subtitle} ${recipe.badge} ${recipe.meta} ${recipe.title}`.toLowerCase();
+  let score = 0;
+  if (preferences.includes('Pakistani & Halal') && /pakistani|biryani|nihari|karahi|kabab|chaat|chai|lassi|gulab/.test(hay)) score += 2;
+  if (preferences.includes('Chinese & East Asian') && /chinese|asian|chow mein|fried rice|boba|kung pao|miso|matcha/.test(hay)) score += 2;
+  if (preferences.includes('Italian & Pasta') && /italian|pasta|alfredo|arrabbiata|penne|lasagna|spaghetti|lemon pasta/.test(hay)) score += 2;
+  if (preferences.includes('Drinks & Mocktails') && recipe.category === 'drinks') score += 2;
+  if (preferences.includes('Quick Weeknight') && (recipe.quick || recipe.mins <= 20)) score += 1;
+  if (preferences.includes('Desserts & Baking') && recipe.category === 'baking') score += 2;
+  return score;
+}
+
 export default function DiscoverScreen({ navigation }) {
-  const { colors, isDark, toggleTheme, savedSlugs } = useApp();
+  const { colors, isDark, toggleTheme, savedSlugs, preferences } = useApp();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('all');
   const [mood, setMood] = useState(null);
@@ -51,8 +64,8 @@ export default function DiscoverScreen({ navigation }) {
         r.shortDesc.toLowerCase().includes(q) ||
         (r.ingredients || []).some((ing) => ing.toLowerCase().includes(q))
       );
-    });
-  }, [query, category, mood]);
+    }).sort((a, b) => getPreferenceScore(b, preferences) - getPreferenceScore(a, preferences));
+  }, [query, category, mood, preferences]);
 
   const onRefresh = () => {
     setRefreshing(true);
@@ -195,7 +208,11 @@ export default function DiscoverScreen({ navigation }) {
 
             <View style={styles.sectionHeader}>
               <Text style={[styles.sectionTitle, { color: colors.text }]}>
-                {category === 'all' && !mood && !query ? 'Featured Recipes' : `${filtered.length} Recipes`}
+                {category === 'all' && !mood && !query
+                  ? preferences.length > 0
+                    ? 'For You'
+                    : 'Featured Recipes'
+                  : `${filtered.length} Recipes`}
               </Text>
               <Pressable onPress={() => navigation.navigate('Pantry')}>
                 <Text style={[styles.sectionLink, { color: colors.secondary }]}>Pantry Match →</Text>
